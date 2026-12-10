@@ -1,0 +1,16 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: probe (prints only yes or no)
+        env:
+          S: ${{ secrets.DEMO_DEPLOY_TOKEN }}
+        run: |
+          if [ -n "$S" ]; then echo "secret-present: yes"; else echo "secret-present: no"; fi
