@@ -1,0 +1,15 @@
+name: OIDC
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: probe (never requests the token)
+        run: |
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then echo "oidc-available: yes"; else echo "oidc-available: no"; fi
